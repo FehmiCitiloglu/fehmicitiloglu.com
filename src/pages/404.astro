@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  lang="en"
+  title="404 — Page Not Found | Fehmi Çitiloğlu"
+  description="The requested page could not be found on fehmicitiloglu.com."
+  canonicalPath="/404.html"
+  alternateEnPath="/"
+  alternateTrPath="/tr/"
+  noindex={true}
+>
+  <Header lang="en" enHref="/" trHref="/tr/" />
+  <main id="main-content" class="section">
+    <div class="wrap" style="padding-block: 3rem;">
+      <p class="kicker">
+        <span class="kicker-rule" aria-hidden="true"></span>
+        <span>404 · Not Found</span>
+      </p>
+      <h1 class="hero-title">This page does not exist.</h1>
+      <p class="hero-intro">
+        The link may have moved, or the address may contain a typo. Return to the main catalog to
+        browse apps, repositories, and technical essays.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/">Go to English home</a>
+        <a class="btn btn-secondary" href="/tr/">Türkçe ana sayfaya dön</a>
+      </div>
+    </div>
+  </main>
+  <Footer lang="en" />
+</BaseLayout>

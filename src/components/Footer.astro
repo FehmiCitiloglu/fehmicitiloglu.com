@@ -1,0 +1,33 @@
+---
+import { SITE } from '../data/site';
+import { UI_COPY, type Locale } from '../data/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = UI_COPY[lang];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>{copy.footer.rights}</strong>
+      <p class="footer-colophon">{copy.footer.colophon}</p>
+    </div>
+
+    <div class="footer-right">
+      <div class="footer-links">
+        <a href="https://github.com/FehmiCitiloglu" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/fehmicitiloglu/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://medium.com/@fehmicitiloglu" target="_blank" rel="noopener noreferrer">Medium</a>
+        <a href="https://apps.apple.com/us/developer/fehmi-citilolu/id1752098760" target="_blank" rel="noopener noreferrer">App Store</a>
+        <a href="https://play.google.com/store/apps/developer?id=Fehmi+%C3%87itilo%C4%9Flu" target="_blank" rel="noopener noreferrer">Google Play</a>
+        <a href="/sitemap-index.xml">{copy.footer.sitemap}</a>
+      </div>
+      <span>© {year} {SITE.name} · {SITE.domain}</span>
+    </div>
+  </div>
+</footer>

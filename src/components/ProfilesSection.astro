@@ -1,0 +1,102 @@
+---
+import { SITE, SOCIAL_LINKS, type SocialLink } from '../data/site';
+import { UI_COPY, type Locale } from '../data/i18n';
+import Icons from './Icons.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = UI_COPY[lang];
+
+const iconMap: Record<
+  string,
+  'github' | 'linkedin' | 'medium' | 'apple' | 'play' | 'vscode' | 'globe'
+> = {
+  github: 'github',
+  linkedin: 'linkedin',
+  medium: 'medium',
+  'app-store': 'apple',
+  'google-play': 'play',
+  'vscode-marketplace': 'vscode',
+  kaizokuoni: 'globe',
+  resume: 'globe',
+};
+
+const groups: { title: string; items: SocialLink[] }[] = [
+  {
+    title: copy.profiles.groupSocial,
+    items: SOCIAL_LINKS.filter((s) => s.category === 'social'),
+  },
+  {
+    title: copy.profiles.groupStores,
+    items: SOCIAL_LINKS.filter((s) => s.category === 'store'),
+  },
+  {
+    title: copy.profiles.groupEcosystem,
+    items: SOCIAL_LINKS.filter((s) => s.category === 'ecosystem'),
+  },
+];
+---
+
+<section id="profiles" class="section" aria-labelledby="profiles-heading">
+  <div class="wrap">
+    <div class="section-header">
+      <div>
+        <div class="section-meta">
+          <span class="section-num">{copy.profiles.index}</span>
+          <span>/</span>
+          <span>{copy.profiles.eyebrow}</span>
+        </div>
+        <h2 id="profiles-heading" class="section-title">{copy.profiles.title}</h2>
+      </div>
+      <p class="section-lead">{copy.profiles.lead}</p>
+    </div>
+
+    <div class="profiles-groups">
+      {groups.map((group) => (
+        <div class="profile-column">
+          <h3 class="profile-group-title">{group.title}</h3>
+          <ul class="profile-list">
+            {group.items.map((item) => (
+              <li>
+                <a
+                  class="profile-link-card"
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div class="profile-link-top">
+                    <span class="profile-link-name">
+                      <Icons name={iconMap[item.id] ?? 'globe'} size={15} />
+                      <span>{item.label}</span>
+                    </span>
+                    <span class="profile-link-handle">{item.handle} ↗</span>
+                  </div>
+                  <p class="profile-link-desc">{item.description[lang]}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="contact-banner">
+      <div>
+        <p class="profile-group-title" style="border:none;padding:0;margin-bottom:0.3rem;">
+          {lang === 'tr' ? 'Doğrudan İletişim' : 'Direct Correspondence'}
+        </p>
+        <p class="contact-banner-email">
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
+      </div>
+
+      <a class="btn btn-primary" href={`mailto:${SITE.email}`}>
+        <Icons name="mail" size={16} />
+        <span>{copy.profiles.emailCta}</span>
+      </a>
+    </div>
+  </div>
+</section>

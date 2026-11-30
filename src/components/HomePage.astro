@@ -1,0 +1,219 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import StoreAppsSection from './StoreAppsSection.astro';
+import ProjectCatalog from './ProjectCatalog.astro';
+import WritingSection from './WritingSection.astro';
+import ProfilesSection from './ProfilesSection.astro';
+import Footer from './Footer.astro';
+import Icons from './Icons.astro';
+import { SITE, SAME_AS_URLS } from '../data/site';
+import { UI_COPY, type Locale } from '../data/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = UI_COPY[lang];
+const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const storeApps = allProjects.filter((p) => p.data.links.appStore || p.data.links.googlePlay);
+
+const canonicalPath = lang === 'tr' ? '/tr/' : '/';
+const projectBase = lang === 'tr' ? '/tr/projects' : '/projects';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      url: `${SITE.url}/`,
+      name: `${SITE.name} — ${SITE.domain}`,
+      description: copy.meta.description,
+      inLanguage: ['en', 'tr'],
+      publisher: { '@id': `${SITE.url}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE.url}/#person`,
+      name: SITE.name,
+      alternateName: [SITE.asciiName, SITE.handle],
+      url: `${SITE.url}/`,
+      image: new URL(SITE.avatar, SITE.url).toString(),
+      email: `mailto:${SITE.email}`,
+      jobTitle: 'Software Engineer & Product Builder',
+      description: copy.hero.intro,
+      sameAs: SAME_AS_URLS,
+      knowsAbout: [
+        'Rust',
+        'TypeScript',
+        'Kotlin',
+        'Jetpack Compose',
+        'React',
+        'Next.js',
+        'Astro',
+        'Python',
+        'Unity',
+        'Mobile App Development',
+        'AI Agents',
+        'Design Systems',
+        'Software Architecture',
+      ],
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${SITE.url}${canonicalPath}#profilepage`,
+      url: new URL(canonicalPath, SITE.url).toString(),
+      name: copy.meta.title,
+      inLanguage: lang,
+      isPartOf: { '@id': `${SITE.url}/#website` },
+      mainEntity: { '@id': `${SITE.url}/#person` },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE.url}${canonicalPath}#projects`,
+      name: lang === 'tr' ? 'Fehmi Çitiloğlu Projeleri' : 'Projects by Fehmi Çitiloğlu',
+      numberOfItems: allProjects.length,
+      itemListElement: allProjects.map((project, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: new URL(`${projectBase}/${project.id}/`, SITE.url).toString(),
+        name: project.data.title,
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={copy.meta.title}
+  description={copy.meta.description}
+  canonicalPath={canonicalPath}
+  alternateEnPath="/"
+  alternateTrPath="/tr/"
+  ogType="profile"
+  jsonLd={jsonLd}
+>
+  <Header lang={lang} enHref="/" trHref="/tr/" />
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">
+            <span class="kicker-rule" aria-hidden="true"></span>
+            <span>{copy.hero.kicker}</span>
+          </p>
+
+          <h1 id="hero-heading" class="hero-title">
+            {copy.hero.headlineLead}<em>{copy.hero.headlineItalic}</em>{copy.hero.headlineTail}
+          </h1>
+
+          <p class="hero-intro">{copy.hero.intro}</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              <span>{copy.hero.primaryCta}</span>
+            </a>
+            <a class="btn btn-secondary" href="#apps">
+              <span>{copy.hero.secondaryCta}</span>
+            </a>
+          </div>
+
+          <div class="hero-channels" aria-label="Quick links">
+            <a
+              class="channel-inline"
+              href="https://github.com/FehmiCitiloglu"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icons name="github" size={14} />
+              <span>GitHub</span>
+            </a>
+            <a
+              class="channel-inline"
+              href="https://www.linkedin.com/in/fehmicitiloglu/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icons name="linkedin" size={14} />
+              <span>LinkedIn</span>
+            </a>
+            <a
+              class="channel-inline"
+              href="https://medium.com/@fehmicitiloglu"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icons name="medium" size={14} />
+              <span>Medium</span>
+            </a>
+            <a
+              class="channel-inline"
+              href="https://apps.apple.com/us/developer/fehmi-citilolu/id1752098760"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icons name="apple" size={14} />
+              <span>App Store</span>
+            </a>
+            <a
+              class="channel-inline"
+              href="https://play.google.com/store/apps/developer?id=Fehmi+%C3%87itilo%C4%9Flu"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icons name="play" size={13} />
+              <span>Google Play</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="dossier" aria-label={SITE.name}>
+          <div class="dossier-head">
+            <img
+              class="dossier-avatar"
+              src={SITE.avatar}
+              alt={SITE.name}
+              width="62"
+              height="62"
+            />
+            <div>
+              <p class="dossier-name">{SITE.name}</p>
+              <p class="dossier-handle">@{SITE.handle}</p>
+            </div>
+          </div>
+
+          <dl class="dossier-facts">
+            <div class="dossier-row">
+              <dt>{copy.hero.metaLocationLabel}</dt>
+              <dd>{copy.hero.metaLocationValue}</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>{copy.hero.metaFocusLabel}</dt>
+              <dd>{copy.hero.metaFocusValue}</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>{copy.hero.metaStoresLabel}</dt>
+              <dd>{copy.hero.metaStoresValue}</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>{copy.hero.metaOpenSourceLabel}</dt>
+              <dd>{copy.hero.metaOpenSourceValue}</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <StoreAppsSection lang={lang} apps={storeApps} />
+    <ProjectCatalog lang={lang} projects={allProjects} />
+    <WritingSection lang={lang} />
+    <ProfilesSection lang={lang} />
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>

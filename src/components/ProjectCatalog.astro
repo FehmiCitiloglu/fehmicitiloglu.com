@@ -1,0 +1,277 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { UI_COPY, type Locale } from '../data/i18n';
+import Icons from './Icons.astro';
+
+interface Props {
+  lang: Locale;
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { lang, projects } = Astro.props;
+const copy = UI_COPY[lang];
+const projectBase = lang === 'tr' ? '/tr/projects' : '/projects';
+
+const categories = ['all', 'mobile-app', 'game', 'developer-tool', 'open-source', 'web'] as const;
+---
+
+<section id="projects" class="section" aria-labelledby="catalog-heading">
+  <div class="wrap">
+    <div class="section-header">
+      <div>
+        <div class="section-meta">
+          <span class="section-num">{copy.catalog.index}</span>
+          <span>/</span>
+          <span>{copy.catalog.eyebrow}</span>
+        </div>
+        <h2 id="catalog-heading" class="section-title">{copy.catalog.title}</h2>
+      </div>
+      <p class="section-lead">{copy.catalog.lead}</p>
+    </div>
+
+    <div class="catalog-toolbar">
+      <div class="filter-tabs" role="group" aria-label={copy.catalog.eyebrow}>
+        {categories.map((cat) => (
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter={cat}
+            aria-pressed={cat === 'all' ? 'true' : 'false'}
+          >
+            {copy.catalog.categories[cat]}
+          </button>
+        ))}
+      </div>
+
+      <div class="catalog-search-wrap">
+        <input
+          id="catalog-search"
+          class="catalog-search"
+          type="search"
+          placeholder={copy.catalog.searchPlaceholder}
+          aria-label={copy.catalog.searchPlaceholder}
+          autocomplete="off"
+        />
+        <span class="search-kbd" aria-hidden="true">/</span>
+      </div>
+    </div>
+
+    <div class="catalog-meta-bar">
+      <span id="catalog-count" data-total={projects.length} data-lang={lang}>
+        {copy.catalog.countLabel(projects.length, projects.length)}
+      </span>
+      <span>{copy.catalog.searchShortcut}</span>
+    </div>
+
+    <div class="catalog-list" id="catalog-list">
+      {projects.map((project, idx) => {
+        const { data, id } = project;
+        const num = String(idx + 1).padStart(2, '0');
+        const detailHref = `${projectBase}/${id}/`;
+        const searchIndex = [
+          data.title,
+          data.subtitle[lang],
+          data.summary[lang],
+          ...data.platforms,
+          ...data.stack,
+          data.category,
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return (
+          <article
+            class="catalog-row"
+            data-category={data.category}
+            data-search={searchIndex}
+          >
+            <span class="catalog-index">{num}</span>
+
+            <a class="catalog-thumb" href={detailHref} aria-label={data.title}>
+              {data.icon ? (
+                <img
+                  src={data.icon}
+                  alt={`${data.title} icon`}
+                  width="44"
+                  height="44"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span class="catalog-monogram" style={`background:${data.accent}`}>
+                  {data.monogram || data.title.slice(0, 2).toUpperCase()}
+                </span>
+              )}
+            </a>
+
+            <div class="catalog-main">
+              <div class="catalog-head-line">
+                <h3 class="catalog-title">
+                  <a href={detailHref}>{data.title}</a>
+                </h3>
+                <span class="catalog-year">{data.year}</span>
+                <span class="pill">{copy.catalog.categories[data.category]}</span>
+              </div>
+              <p class="catalog-summary">{data.summary[lang]}</p>
+            </div>
+
+            <div class="catalog-tags">
+              {data.stack.slice(0, 4).map((tech) => (
+                <span class="pill">{tech}</span>
+              ))}
+            </div>
+
+            <div class="catalog-links">
+              {data.links.appStore && (
+                <a
+                  class="icon-chip"
+                  href={data.links.appStore}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${data.title} — App Store`}
+                >
+                  <Icons name="apple" size={13} />
+                  <span>iOS</span>
+                </a>
+              )}
+              {data.links.googlePlay && (
+                <a
+                  class="icon-chip"
+                  href={data.links.googlePlay}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${data.title} — Google Play`}
+                >
+                  <Icons name="play" size={12} />
+                  <span>Play</span>
+                </a>
+              )}
+              {data.links.marketplace && (
+                <a
+                  class="icon-chip"
+                  href={data.links.marketplace}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${data.title} — VS Code Marketplace`}
+                >
+                  <Icons name="vscode" size={13} />
+                  <span>VS Code</span>
+                </a>
+              )}
+              {data.links.live && (
+                <a
+                  class="icon-chip"
+                  href={data.links.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${data.title} — Live`}
+                >
+                  <Icons name="globe" size={13} />
+                  <span>Live</span>
+                </a>
+              )}
+              {data.links.github && (
+                <a
+                  class="icon-chip"
+                  href={data.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${data.title} — GitHub`}
+                >
+                  <Icons name="github" size={13} />
+                  <span>Code</span>
+                </a>
+              )}
+              <a class="icon-chip" href={detailHref}>
+                <span>{copy.catalog.openDetails}</span>
+                <Icons name="arrow-up-right" size={12} />
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div id="catalog-empty" class="catalog-empty" hidden>
+      <p>{copy.catalog.emptyState}</p>
+      <button id="catalog-reset" type="button" class="btn btn-secondary">
+        {copy.catalog.resetFilter}
+      </button>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+    var rows = Array.prototype.slice.call(document.querySelectorAll('.catalog-row'));
+    var input = document.getElementById('catalog-search');
+    var countEl = document.getElementById('catalog-count');
+    var emptyEl = document.getElementById('catalog-empty');
+    var resetBtn = document.getElementById('catalog-reset');
+
+    if (!rows.length || !input) return;
+
+    var activeCategory = 'all';
+    var total = rows.length;
+    var lang = countEl ? countEl.getAttribute('data-lang') : 'en';
+
+    function formatCount(shown) {
+      return lang === 'tr'
+        ? total + ' projeden ' + shown + ' tanesi'
+        : shown + ' of ' + total + ' entries';
+    }
+
+    function applyFilter() {
+      var q = (input.value || '').trim().toLowerCase();
+      var shown = 0;
+
+      rows.forEach(function (row) {
+        var cat = row.getAttribute('data-category');
+        var haystack = row.getAttribute('data-search') || '';
+        var matchCat = activeCategory === 'all' || cat === activeCategory;
+        var matchQuery = !q || haystack.indexOf(q) !== -1;
+        var visible = matchCat && matchQuery;
+        row.hidden = !visible;
+        if (visible) shown += 1;
+      });
+
+      if (countEl) countEl.textContent = formatCount(shown);
+      if (emptyEl) emptyEl.hidden = shown > 0;
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeCategory = btn.getAttribute('data-filter') || 'all';
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        applyFilter();
+      });
+    });
+
+    input.addEventListener('input', applyFilter);
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        activeCategory = 'all';
+        input.value = '';
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-filter') === 'all' ? 'true' : 'false');
+        });
+        applyFilter();
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (
+        e.key === '/' &&
+        document.activeElement &&
+        !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)
+      ) {
+        e.preventDefault();
+        input.focus();
+      }
+    });
+  })();
+</script>

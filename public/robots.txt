@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fehmicitiloglu.com/sitemap-index.xml

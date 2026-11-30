@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectDetailPage from '../../../components/ProjectDetailPage.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      related: projects.filter((p) => p.id !== project.id).slice(0, 3),
+    },
+  }));
+}
+
+const { project, related } = Astro.props;
+---
+
+<ProjectDetailPage lang="tr" project={project} related={related} />

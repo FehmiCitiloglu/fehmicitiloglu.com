@@ -1,0 +1,16 @@
+{
+  "name": "Fehmi Çitiloğlu — Software Engineer & Product Builder",
+  "short_name": "Fehmi Çitiloğlu",
+  "description": "Mobile apps on App Store and Google Play, open-source developer tools, Rust utilities, and technical essays by Fehmi Çitiloğlu.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F1EA",
+  "theme_color": "#171614",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

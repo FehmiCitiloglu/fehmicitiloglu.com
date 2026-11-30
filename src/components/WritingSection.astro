@@ -1,0 +1,61 @@
+---
+import { MEDIUM_ARTICLES } from '../data/site';
+import { UI_COPY, type Locale } from '../data/i18n';
+import Icons from './Icons.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = UI_COPY[lang];
+---
+
+<section id="writing" class="section" aria-labelledby="writing-heading">
+  <div class="wrap">
+    <div class="section-header">
+      <div>
+        <div class="section-meta">
+          <span class="section-num">{copy.writing.index}</span>
+          <span>/</span>
+          <span>{copy.writing.eyebrow}</span>
+        </div>
+        <h2 id="writing-heading" class="section-title">{copy.writing.title}</h2>
+      </div>
+      <p class="section-lead">{copy.writing.lead}</p>
+    </div>
+
+    <div class="writing-list">
+      {MEDIUM_ARTICLES.map((article) => (
+        <a
+          class="writing-item"
+          href={article.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <time class="writing-date" datetime={article.dateISO}>
+            {article.dateLabel[lang]}
+          </time>
+          <span class="writing-topic">{article.topic}</span>
+          <span class="writing-title">{article.title}</span>
+          <span class="writing-arrow" aria-hidden="true">
+            <Icons name="arrow-up-right" size={16} />
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <div class="writing-footer">
+      <a
+        class="btn btn-secondary"
+        href="https://medium.com/@fehmicitiloglu"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icons name="medium" size={16} />
+        <span>{copy.writing.allArticles}</span>
+        <Icons name="arrow-up-right" size={14} />
+      </a>
+    </div>
+  </div>
+</section>

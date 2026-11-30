@@ -1,0 +1,21 @@
+{
+  "name": "fehmicitiloglu-website",
+  "version": "1.0.0",
+  "description": "Personal website and project catalog for Fehmi Çitiloğlu (fehmicitiloglu.com)",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "og": "node scripts/generate-og.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,52 @@
+---
+import { SITE } from '../data/site';
+import { UI_COPY, type Locale } from '../data/i18n';
+
+interface Props {
+  lang: Locale;
+  enHref: string;
+  trHref: string;
+}
+
+const { lang, enHref, trHref } = Astro.props;
+const copy = UI_COPY[lang];
+const homePrefix = lang === 'tr' ? '/tr/' : '/';
+---
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href={homePrefix} aria-label={`${SITE.name} home`}>
+      <span class="brand-seal" aria-hidden="true">FÇ</span>
+      <span class="brand-meta">
+        <span class="brand-name">{SITE.name}</span>
+        <span class="brand-domain">{SITE.domain}</span>
+      </span>
+    </a>
+
+    <nav class="masthead-nav" aria-label="Primary">
+      <a href={`${homePrefix}#apps`}>{copy.nav.apps}</a>
+      <a href={`${homePrefix}#projects`}>{copy.nav.projects}</a>
+      <a href={`${homePrefix}#writing`}>{copy.nav.writing}</a>
+      <a href={`${homePrefix}#profiles`}>{copy.nav.profiles}</a>
+    </nav>
+
+    <div class="masthead-controls">
+      <div class="lang-switch" role="navigation" aria-label="Language">
+        <a href={enHref} aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+        <a href={trHref} aria-current={lang === 'tr' ? 'page' : undefined}>TR</a>
+      </div>
+
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-pressed="false"
+        data-label-light={copy.nav.themeLight}
+        data-label-dark={copy.nav.themeDark}
+      >
+        <span class="theme-dot" aria-hidden="true"></span>
+        <span data-theme-label>{copy.nav.themeDark}</span>
+      </button>
+    </div>
+  </div>
+</header>

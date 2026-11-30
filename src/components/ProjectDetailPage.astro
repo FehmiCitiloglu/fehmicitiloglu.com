@@ -1,0 +1,280 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Icons from './Icons.astro';
+import { SITE } from '../data/site';
+import { UI_COPY, type Locale } from '../data/i18n';
+
+interface Props {
+  lang: Locale;
+  project: CollectionEntry<'projects'>;
+  related: CollectionEntry<'projects'>[];
+}
+
+const { lang, project, related } = Astro.props;
+const { data, id } = project;
+const copy = UI_COPY[lang];
+
+const enPath = `/projects/${id}/`;
+const trPath = `/tr/projects/${id}/`;
+const canonicalPath = lang === 'tr' ? trPath : enPath;
+const homeHref = lang === 'tr' ? '/tr/' : '/';
+const projectBase = lang === 'tr' ? '/tr/projects' : '/projects';
+
+const pageTitle = `${data.title} — ${SITE.name}`;
+const pageDesc = `${data.subtitle[lang]}. ${data.summary[lang]}`;
+
+const distributionUrls = [
+  data.links.appStore,
+  data.links.googlePlay,
+  data.links.marketplace,
+  data.links.live,
+  data.links.github,
+].filter(Boolean) as string[];
+
+const softwareNode: Record<string, unknown> = {
+  '@type': data.schemaType,
+  name: data.title,
+  description: data.description[lang],
+  url: new URL(canonicalPath, SITE.url).toString(),
+  inLanguage: lang,
+  author: {
+    '@type': 'Person',
+    '@id': `${SITE.url}/#person`,
+    name: SITE.name,
+    url: `${SITE.url}/`,
+  },
+  sameAs: distributionUrls,
+};
+
+if (data.icon) {
+  softwareNode.image = new URL(data.icon, SITE.url).toString();
+}
+if (data.operatingSystem) {
+  softwareNode.operatingSystem = data.operatingSystem;
+}
+if (data.applicationCategory) {
+  softwareNode.applicationCategory = data.applicationCategory;
+}
+if (data.links.github) {
+  softwareNode.codeRepository = data.links.github;
+}
+if (data.links.appStore || data.links.googlePlay) {
+  softwareNode.offers = {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  };
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: SITE.name,
+          item: new URL(homeHref, SITE.url).toString(),
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: data.title,
+          item: new URL(canonicalPath, SITE.url).toString(),
+        },
+      ],
+    },
+    softwareNode,
+  ],
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={pageTitle}
+  description={pageDesc}
+  canonicalPath={canonicalPath}
+  alternateEnPath={enPath}
+  alternateTrPath={trPath}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <Header lang={lang} enHref={enPath} trHref={trPath} />
+
+  <main id="main-content" class="detail-page">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a class="back-link" href={`${homeHref}#projects`}>
+          <Icons name="arrow-left" size={14} />
+          <span>{copy.detail.backToCatalog}</span>
+        </a>
+      </nav>
+
+      <header class="detail-header">
+        <div>
+          <div class="detail-identity">
+            <div class="detail-icon">
+              {data.icon ? (
+                <img src={data.icon} alt={`${data.title} icon`} width="84" height="84" />
+              ) : (
+                <span class="catalog-monogram" style={`background:${data.accent};font-size:1.4rem;`}>
+                  {data.monogram || data.title.slice(0, 2).toUpperCase()}
+                </span>
+              )}
+            </div>
+            <div>
+              <div class="app-platforms" style="margin-bottom:0.5rem;">
+                <span class="pill pill-live">
+                  <span class="pill-dot" aria-hidden="true"></span>
+                  {copy.catalog.status[data.status]}
+                </span>
+                <span class="pill">{copy.catalog.categories[data.category]}</span>
+                <span class="pill">{data.year}</span>
+              </div>
+              <h1 class="detail-title">{data.title}</h1>
+              <p class="detail-subtitle">{data.subtitle[lang]}</p>
+            </div>
+          </div>
+
+          <div class="detail-links-row">
+            {data.links.appStore && (
+              <a
+                class="btn btn-primary"
+                href={data.links.appStore}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icons name="apple" size={16} />
+                <span>{copy.detail.appStore}</span>
+              </a>
+            )}
+            {data.links.googlePlay && (
+              <a
+                class={data.links.appStore ? 'btn btn-secondary' : 'btn btn-primary'}
+                href={data.links.googlePlay}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icons name="play" size={15} />
+                <span>{copy.detail.googlePlay}</span>
+              </a>
+            )}
+            {data.links.marketplace && (
+              <a
+                class="btn btn-primary"
+                href={data.links.marketplace}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icons name="vscode" size={16} />
+                <span>{copy.detail.marketplace}</span>
+              </a>
+            )}
+            {data.links.live && (
+              <a
+                class="btn btn-primary"
+                href={data.links.live}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icons name="globe" size={16} />
+                <span>{copy.detail.live}</span>
+              </a>
+            )}
+            {data.links.github && (
+              <a
+                class="btn btn-secondary"
+                href={data.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icons name="github" size={16} />
+                <span>{copy.detail.github}</span>
+              </a>
+            )}
+            {data.links.privacy && (
+              <a
+                class="btn btn-secondary"
+                href={data.links.privacy}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{copy.detail.privacy}</span>
+                <Icons name="arrow-up-right" size={14} />
+              </a>
+            )}
+          </div>
+        </div>
+
+        <aside class="spec-sheet" aria-label="Technical specifications">
+          <dl>
+            <div class="spec-row">
+              <dt>{copy.detail.platformsLabel}</dt>
+              <dd>
+                {data.platforms.map((platform) => (
+                  <span class="pill">{platform}</span>
+                ))}
+              </dd>
+            </div>
+            <div class="spec-row">
+              <dt>{copy.detail.stackLabel}</dt>
+              <dd>
+                {data.stack.map((tech) => (
+                  <span class="pill">{tech}</span>
+                ))}
+              </dd>
+            </div>
+            <div class="spec-row">
+              <dt>{copy.detail.yearLabel}</dt>
+              <dd>{data.year}</dd>
+            </div>
+            <div class="spec-row">
+              <dt>{copy.detail.statusLabel}</dt>
+              <dd>{copy.catalog.status[data.status]}</dd>
+            </div>
+          </dl>
+        </aside>
+      </header>
+
+      <div class="detail-body">
+        <section class="detail-block">
+          <h2>{copy.detail.overviewHeading}</h2>
+          <p>{data.description[lang]}</p>
+        </section>
+
+        <section class="detail-block">
+          <h2>{copy.detail.highlightsHeading}</h2>
+          <ul class="highlights-list">
+            {data.highlights[lang].map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      {related.length > 0 && (
+        <section class="related-section" aria-labelledby="related-heading">
+          <h2 id="related-heading">{copy.detail.moreProjectsHeading}</h2>
+          <div class="related-grid">
+            {related.map((item) => (
+              <a class="related-card" href={`${projectBase}/${item.id}/`}>
+                <span class="pill" style="align-self:flex-start;">
+                  {copy.catalog.categories[item.data.category]}
+                </span>
+                <strong>{item.data.title}</strong>
+                <span>{item.data.subtitle[lang]}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>

@@ -1,0 +1,148 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { UI_COPY, type Locale } from '../data/i18n';
+import Icons from './Icons.astro';
+
+interface Props {
+  lang: Locale;
+  apps: CollectionEntry<'projects'>[];
+}
+
+const { lang, apps } = Astro.props;
+const copy = UI_COPY[lang];
+const projectBase = lang === 'tr' ? '/tr/projects' : '/projects';
+---
+
+<section id="apps" class="section" aria-labelledby="stores-heading">
+  <div class="wrap">
+    <div class="section-header">
+      <div>
+        <div class="section-meta">
+          <span class="section-num">{copy.stores.index}</span>
+          <span>/</span>
+          <span>{copy.stores.eyebrow}</span>
+        </div>
+        <h2 id="stores-heading" class="section-title">{copy.stores.title}</h2>
+      </div>
+      <p class="section-lead">{copy.stores.lead}</p>
+    </div>
+
+    <div class="apps-grid">
+      {apps.map((app) => {
+        const { data, id } = app;
+        const detailHref = `${projectBase}/${id}/`;
+        return (
+          <article class="app-card">
+            <div class="app-card-top">
+              {data.icon && (
+                <a href={detailHref} aria-label={data.title}>
+                  <img
+                    class="app-icon"
+                    src={data.icon}
+                    alt={`${data.title} icon`}
+                    width="72"
+                    height="72"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              )}
+              <div class="app-heading-block">
+                <div class="app-platforms">
+                  <span class="pill pill-live">
+                    <span class="pill-dot" aria-hidden="true"></span>
+                    {copy.catalog.status[data.status]}
+                  </span>
+                  {data.platforms.map((platform) => (
+                    <span class="pill">{platform}</span>
+                  ))}
+                </div>
+                <h3 class="app-title">
+                  <a href={detailHref}>{data.title}</a>
+                </h3>
+                <p class="app-subtitle">{data.subtitle[lang]}</p>
+              </div>
+            </div>
+
+            <p class="app-summary">{data.summary[lang]}</p>
+
+            <div class="app-stack">
+              {data.stack.map((tech) => (
+                <span class="pill">{tech}</span>
+              ))}
+            </div>
+
+            <div class="app-actions">
+              <div class="store-buttons">
+                {data.links.appStore && (
+                  <a
+                    class="btn-store btn-store-accent"
+                    href={data.links.appStore}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icons name="apple" size={14} />
+                    <span>{copy.stores.appStoreBtn}</span>
+                  </a>
+                )}
+                {data.links.googlePlay && (
+                  <a
+                    class="btn-store"
+                    href={data.links.googlePlay}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icons name="play" size={13} />
+                    <span>{copy.stores.googlePlayBtn}</span>
+                  </a>
+                )}
+                {data.links.github && (
+                  <a
+                    class="btn-store"
+                    href={data.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icons name="github" size={14} />
+                    <span>GitHub</span>
+                  </a>
+                )}
+              </div>
+
+              <a class="inline-spec-link" href={detailHref}>
+                <span>{copy.stores.detailsBtn}</span>
+                <Icons name="arrow-up-right" size={13} />
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="store-strip">
+      <span class="store-strip-label">{copy.stores.devProfilesLabel}</span>
+      <div class="store-strip-links">
+        <a
+          class="btn-store"
+          href="https://apps.apple.com/us/developer/fehmi-citilolu/id1752098760"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icons name="apple" size={14} />
+          <span>{copy.stores.appStoreProfile}</span>
+          <Icons name="arrow-up-right" size={12} />
+        </a>
+        <a
+          class="btn-store"
+          href="https://play.google.com/store/apps/developer?id=Fehmi+%C3%87itilo%C4%9Flu"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icons name="play" size={13} />
+          <span>{copy.stores.googlePlayProfile}</span>
+          <Icons name="arrow-up-right" size={12} />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
