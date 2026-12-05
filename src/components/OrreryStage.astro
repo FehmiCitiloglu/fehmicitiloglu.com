@@ -1,0 +1,140 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { UI_COPY, type Locale } from '../data/i18n';
+import Icons from './Icons.astro';
+import type { OrreryProjectNode } from '../scripts/orrery/types';
+
+interface Props {
+  lang: Locale;
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { lang, projects } = Astro.props;
+const copy = UI_COPY[lang];
+const projectBase = lang === 'tr' ? '/tr/projects' : '/projects';
+
+const serializedProjects: OrreryProjectNode[] = projects.map((p) => ({
+  id: p.id,
+  title: p.data.title,
+  subtitle: p.data.subtitle[lang],
+  category: p.data.category,
+  accent: p.data.accent,
+  status: p.data.status,
+  platforms: p.data.platforms,
+  stack: p.data.stack,
+  href: `${projectBase}/${p.id}/`,
+  order: p.data.order,
+}));
+
+const initialProject = serializedProjects[0];
+---
+
+<div class="orrery-stage-card" aria-label={copy.orrery.stageEyebrow}>
+  <span class="corner-mark corner-tl" aria-hidden="true"></span>
+  <span class="corner-mark corner-tr" aria-hidden="true"></span>
+  <span class="corner-mark corner-bl" aria-hidden="true"></span>
+  <span class="corner-mark corner-br" aria-hidden="true"></span>
+
+  <div class="orrery-hud-top">
+    <div class="orrery-telemetry-id">
+      <span class="telemetry-Beacon" aria-hidden="true"></span>
+      <span id="orrery-hud-chapter">{copy.orrery.chapters.hero}</span>
+    </div>
+
+    <div class="orrery-hud-controls">
+      <button
+        id="orrery-align-btn"
+        type="button"
+        class="hud-btn hud-btn-accent"
+        data-default-label={copy.orrery.alignBtn}
+        data-aligned-label={copy.orrery.alignedLabel}
+      >
+        <span class="hud-ring-glyph" aria-hidden="true">◎</span>
+        <span data-align-label>{copy.orrery.alignBtn}</span>
+      </button>
+
+      <button
+        id="orrery-motion-btn"
+        type="button"
+        class="hud-btn"
+        aria-pressed="true"
+        data-label-on={copy.orrery.motionOn}
+        data-label-off={copy.orrery.motionOff}
+      >
+        <span data-motion-label>{copy.orrery.motionOn}</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="orrery-stage-viewport" class="orrery-viewport">
+    <!-- Zero-CLS architectural astrolabe fallback before WebGL boots or when WebGL is disabled -->
+    <svg
+      class="orrery-fallback-svg"
+      viewBox="0 0 400 400"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <circle cx="200" cy="200" r="156" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="3 5" />
+      <ellipse cx="200" cy="200" rx="146" ry="62" transform="rotate(-18 200 200)" stroke="currentColor" stroke-opacity="0.28" />
+      <ellipse cx="200" cy="200" rx="116" ry="48" transform="rotate(14 200 200)" stroke="currentColor" stroke-opacity="0.34" />
+      <circle cx="200" cy="200" r="64" stroke="currentColor" stroke-opacity="0.4" />
+      <circle cx="200" cy="200" r="46" stroke="currentColor" stroke-opacity="0.22" />
+      <line x1="200" y1="28" x2="200" y2="372" stroke="currentColor" stroke-opacity="0.1" />
+      <line x1="28" y1="200" x2="372" y2="200" stroke="currentColor" stroke-opacity="0.1" />
+    </svg>
+
+    <div class="orrery-coords-strip" aria-hidden="true">
+      <span>{copy.orrery.coordsLabel}</span>
+      <span class="orrery-hint-pill">{copy.orrery.dragHint}</span>
+    </div>
+  </div>
+
+  {initialProject && (
+    <div class="orrery-hud-inspector" aria-live="polite">
+      <div class="inspector-main">
+        <div class="inspector-overline">
+          <span
+            id="orrery-hud-dot"
+            class="inspector-dot"
+            style={`background:${initialProject.accent};box-shadow:0 0 10px ${initialProject.accent};`}
+            aria-hidden="true"
+          ></span>
+          <span id="orrery-hud-code" class="inspector-code">
+            {copy.orrery.activeNodePrefix}-01
+          </span>
+          <span class="inspector-sep" aria-hidden="true">/</span>
+          <strong id="orrery-hud-title" class="inspector-title">
+            {initialProject.title}
+          </strong>
+        </div>
+        <p id="orrery-hud-meta" class="inspector-meta">
+          {initialProject.platforms.slice(0, 2).join(' · ')} — {initialProject.subtitle}
+        </p>
+      </div>
+
+      <a id="orrery-hud-link" class="hud-inspect-link" href={initialProject.href}>
+        <span>{copy.orrery.inspectNode}</span>
+        <Icons name="arrow-up-right" size={13} />
+      </a>
+    </div>
+  )}
+</div>
+
+<script
+  is:inline
+  type="application/json"
+  id="orrery-projects-data"
+  set:html={JSON.stringify(serializedProjects)}
+/>
+
+<script>
+  const start = () => {
+    import('../scripts/orrery/LivingOrreryApp').then((m) => m.bootLivingOrrery());
+  };
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(start, { timeout: 300 });
+  } else {
+    window.requestAnimationFrame(start);
+  }
+</script>

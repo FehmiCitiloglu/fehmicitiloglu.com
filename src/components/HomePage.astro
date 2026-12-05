@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
+import OrreryStage from './OrreryStage.astro';
 import StoreAppsSection from './StoreAppsSection.astro';
 import ProjectCatalog from './ProjectCatalog.astro';
 import WritingSection from './WritingSection.astro';
@@ -97,12 +98,25 @@ const jsonLd = {
   ogType="profile"
   jsonLd={jsonLd}
 >
+  <div class="orrery-fixed-layer" aria-hidden="true">
+    <canvas
+      id="living-orrery-canvas"
+      class="living-orrery-canvas"
+      data-node-prefix={copy.orrery.activeNodePrefix}
+      data-ch-hero={copy.orrery.chapters.hero}
+      data-ch-apps={copy.orrery.chapters.apps}
+      data-ch-projects={copy.orrery.chapters.projects}
+      data-ch-writing={copy.orrery.chapters.writing}
+      data-ch-profiles={copy.orrery.chapters.profiles}
+    ></canvas>
+  </div>
+
   <Header lang={lang} enHref="/" trHref="/tr/" />
 
-  <main id="main-content">
-    <section class="hero" aria-labelledby="hero-heading">
+  <main id="main-content" class="spatial-main">
+    <section id="hero" data-chapter="hero" class="hero" aria-labelledby="hero-heading">
       <div class="wrap hero-grid">
-        <div>
+        <div class="hero-copy-col">
           <p class="kicker">
             <span class="kicker-rule" aria-hidden="true"></span>
             <span>{copy.hero.kicker}</span>
@@ -122,6 +136,41 @@ const jsonLd = {
               <span>{copy.hero.secondaryCta}</span>
             </a>
           </div>
+
+          <aside class="dossier-strip" aria-label={SITE.name}>
+            <div class="dossier-strip-identity">
+              <img
+                class="dossier-avatar"
+                src={SITE.avatar}
+                alt={SITE.name}
+                width="48"
+                height="48"
+              />
+              <div>
+                <p class="dossier-name">{SITE.name}</p>
+                <p class="dossier-handle">@{SITE.handle}</p>
+              </div>
+            </div>
+
+            <dl class="dossier-metrics">
+              <div>
+                <dt>{copy.hero.metaLocationLabel}</dt>
+                <dd>{copy.hero.metaLocationValue}</dd>
+              </div>
+              <div>
+                <dt>{copy.hero.metaFocusLabel}</dt>
+                <dd>{copy.hero.metaFocusValue}</dd>
+              </div>
+              <div>
+                <dt>{copy.hero.metaStoresLabel}</dt>
+                <dd>{copy.hero.metaStoresValue}</dd>
+              </div>
+              <div>
+                <dt>{copy.hero.metaOpenSourceLabel}</dt>
+                <dd>{copy.hero.metaOpenSourceValue}</dd>
+              </div>
+            </dl>
+          </aside>
 
           <div class="hero-channels" aria-label="Quick links">
             <a
@@ -172,40 +221,9 @@ const jsonLd = {
           </div>
         </div>
 
-        <aside class="dossier" aria-label={SITE.name}>
-          <div class="dossier-head">
-            <img
-              class="dossier-avatar"
-              src={SITE.avatar}
-              alt={SITE.name}
-              width="62"
-              height="62"
-            />
-            <div>
-              <p class="dossier-name">{SITE.name}</p>
-              <p class="dossier-handle">@{SITE.handle}</p>
-            </div>
-          </div>
-
-          <dl class="dossier-facts">
-            <div class="dossier-row">
-              <dt>{copy.hero.metaLocationLabel}</dt>
-              <dd>{copy.hero.metaLocationValue}</dd>
-            </div>
-            <div class="dossier-row">
-              <dt>{copy.hero.metaFocusLabel}</dt>
-              <dd>{copy.hero.metaFocusValue}</dd>
-            </div>
-            <div class="dossier-row">
-              <dt>{copy.hero.metaStoresLabel}</dt>
-              <dd>{copy.hero.metaStoresValue}</dd>
-            </div>
-            <div class="dossier-row">
-              <dt>{copy.hero.metaOpenSourceLabel}</dt>
-              <dd>{copy.hero.metaOpenSourceValue}</dd>
-            </div>
-          </dl>
-        </aside>
+        <div class="hero-stage-col">
+          <OrreryStage lang={lang} projects={allProjects} />
+        </div>
       </div>
     </section>
 

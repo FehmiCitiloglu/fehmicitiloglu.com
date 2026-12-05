@@ -211,7 +211,18 @@ const jsonLd = {
           </div>
         </div>
 
-        <aside class="spec-sheet" aria-label="Technical specifications">
+        <aside class="spec-sheet" aria-label="Technical specifications" style={`--project-accent: ${data.accent};`}>
+          <div class="specimen-box">
+            <canvas
+              id="detail-specimen-canvas"
+              class="specimen-canvas"
+              data-category={data.category}
+              data-accent={data.accent}
+              aria-label={copy.orrery.specimenLabel}
+            ></canvas>
+            <span class="specimen-caption">{copy.orrery.specimenLabel}</span>
+          </div>
+
           <dl>
             <div class="spec-row">
               <dt>{copy.detail.platformsLabel}</dt>
@@ -277,4 +288,15 @@ const jsonLd = {
   </main>
 
   <Footer lang={lang} />
+
+  <script>
+    const startSpecimen = () => {
+      import('../scripts/orrery/DetailSpecimen').then((m) => m.bootDetailSpecimen());
+    };
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(startSpecimen, { timeout: 300 });
+    } else {
+      window.requestAnimationFrame(startSpecimen);
+    }
+  </script>
 </BaseLayout>

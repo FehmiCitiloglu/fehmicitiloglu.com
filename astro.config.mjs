@@ -19,4 +19,9 @@ export default defineConfig({
   build: {
     inlineStylesheets: 'auto',
   },
+  vite: {
+    build: {
+      chunkSizeWarningLimit: 600,
+    },
+  },
 });

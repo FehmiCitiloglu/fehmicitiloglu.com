@@ -13,7 +13,7 @@ const copy = UI_COPY[lang];
 const projectBase = lang === 'tr' ? '/tr/projects' : '/projects';
 ---
 
-<section id="apps" class="section" aria-labelledby="stores-heading">
+<section id="apps" data-chapter="apps" class="section" aria-labelledby="stores-heading">
   <div class="wrap">
     <div class="section-header">
       <div>
@@ -32,7 +32,11 @@ const projectBase = lang === 'tr' ? '/tr/projects' : '/projects';
         const { data, id } = app;
         const detailHref = `${projectBase}/${id}/`;
         return (
-          <article class="app-card">
+          <article
+            class="app-card"
+            data-project-id={id}
+            style={`--project-accent: ${data.accent};`}
+          >
             <div class="app-card-top">
               {data.icon && (
                 <a href={detailHref} aria-label={data.title}>

@@ -12,6 +12,15 @@
   --accent-ink: #ffffff;
   --pine: #245944;
   --pine-soft: rgba(36, 89, 68, 0.11);
+  --surface-glass: rgba(250, 248, 243, 0.82);
+  --surface-hud: rgba(244, 241, 234, 0.86);
+  --stage-shadow: 0 24px 60px -28px rgba(23, 22, 20, 0.18);
+  --orrery-wash: radial-gradient(
+    circle at 72% 38%,
+    rgba(196, 73, 29, 0.06),
+    rgba(36, 89, 68, 0.04) 36%,
+    transparent 68%
+  );
 
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -38,6 +47,15 @@ html[data-theme='dark'] {
   --accent-ink: #141311;
   --pine: #60b18f;
   --pine-soft: rgba(96, 177, 143, 0.14);
+  --surface-glass: rgba(27, 25, 22, 0.78);
+  --surface-hud: rgba(20, 19, 17, 0.84);
+  --stage-shadow: 0 28px 72px -24px rgba(0, 0, 0, 0.65);
+  --orrery-wash: radial-gradient(
+    circle at 72% 38%,
+    rgba(96, 177, 143, 0.09),
+    rgba(224, 99, 56, 0.05) 38%,
+    transparent 70%
+  );
 }
 
 *,
@@ -82,9 +100,33 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: 2;
   opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Fixed Three.js Living Orrery Layer */
+.orrery-fixed-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--orrery-wash);
+  overflow: hidden;
+}
+
+.living-orrery-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: opacity 320ms ease;
+}
+
+.spatial-main,
+.detail-page,
+.site-footer {
+  position: relative;
+  z-index: 5;
 }
 
 a {
@@ -285,15 +327,28 @@ img {
    Hero (Asymmetric Architectural Masthead)
    -------------------------------------------------------------------------- */
 .hero {
-  padding-block: 4.5rem 3.5rem;
+  padding-block: 3.5rem 3.25rem;
   border-bottom: 1px solid var(--rule);
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.85fr);
-  gap: 3rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.08fr) minmax(370px, 0.96fr);
+  gap: 2.5rem;
+  align-items: stretch;
+}
+
+.hero-copy-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.hero-stage-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .kicker {
@@ -441,26 +496,31 @@ img {
   color: var(--accent);
 }
 
-/* Right dossier card */
-.dossier {
-  background: var(--bg-elevated);
+/* Compact Architectural Dossier Strip & 3D Orrery HUD Stage */
+.dossier-strip {
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--rule);
   border-radius: var(--radius-md);
-  padding: 1.4rem;
+  padding: 0.95rem 1.15rem;
+  margin-bottom: 1.4rem;
+  display: grid;
+  gap: 0.85rem;
 }
 
-.dossier-head {
+.dossier-strip-identity {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid var(--rule);
+  gap: 0.8rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--rule);
 }
 
 .dossier-avatar {
-  width: 62px;
-  height: 62px;
-  border-radius: 10px;
+  width: 46px;
+  height: 46px;
+  border-radius: 9px;
   object-fit: cover;
   border: 1px solid var(--rule-strong);
   flex-shrink: 0;
@@ -468,7 +528,7 @@ img {
 
 .dossier-name {
   font-family: var(--font-serif);
-  font-size: 1.3rem;
+  font-size: 1.12rem;
   font-weight: 500;
   margin: 0;
   line-height: 1.15;
@@ -476,45 +536,316 @@ img {
 
 .dossier-handle {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-muted);
-  margin: 0.2rem 0 0;
-}
-
-.dossier-facts {
-  margin: 1rem 0 0;
-  display: grid;
-  gap: 0.72rem;
-}
-
-.dossier-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.75rem;
-  font-size: 0.83rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px dashed var(--rule);
-}
-
-.dossier-row:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.dossier-row dt {
-  font-family: var(--font-mono);
   font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin: 0.15rem 0 0;
+}
+
+.dossier-metrics {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1rem;
+}
+
+.dossier-metrics dt {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
 }
 
-.dossier-row dd {
-  margin: 0;
+.dossier-metrics dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.82rem;
   font-weight: 500;
-  text-align: right;
   color: var(--ink);
+}
+
+/* 3D Living Orrery Stage Frame */
+.orrery-stage-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 515px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: radial-gradient(
+    circle at 50% 48%,
+    transparent 38%,
+    color-mix(in srgb, var(--bg-elevated) 46%, transparent) 100%
+  );
+  box-shadow: var(--stage-shadow);
+  overflow: hidden;
+}
+
+.corner-mark {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-color: var(--accent);
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.75;
+}
+
+.corner-tl {
+  top: 7px;
+  left: 7px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.corner-tr {
+  top: 7px;
+  right: 7px;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+.corner-bl {
+  bottom: 7px;
+  left: 7px;
+  border-bottom: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.corner-br {
+  bottom: 7px;
+  right: 7px;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+.orrery-hud-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.68rem 0.95rem;
+  background: var(--surface-hud);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+  z-index: 3;
+}
+
+.orrery-telemetry-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.telemetry-Beacon {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--pine);
+  box-shadow: 0 0 10px var(--pine);
+  animation: orreryPulseDot 2.8s ease-in-out infinite;
+}
+
+@keyframes orreryPulseDot {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.orrery-hud-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.28rem 0.58rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.hud-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.hud-btn-accent {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--rule-strong));
+  color: var(--accent);
+}
+
+.hud-btn-accent:hover,
+.hud-btn-accent.is-pulsing {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.hud-ring-glyph {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.orrery-viewport {
+  flex: 1;
+  min-height: 365px;
+  position: relative;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  display: grid;
+  place-items: center;
+}
+
+.orrery-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.orrery-fallback-svg {
+  width: 78%;
+  max-width: 320px;
+  height: auto;
+  color: var(--ink-muted);
+  pointer-events: none;
+  transition: opacity 500ms ease, transform 600ms ease;
+}
+
+html.orrery-ready .orrery-fallback-svg {
+  opacity: 0.11;
+  transform: scale(1.04);
+}
+
+.orrery-coords-strip {
+  position: absolute;
+  inset-inline: 0.85rem;
+  bottom: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.orrery-hint-pill {
+  padding: 0.16rem 0.48rem;
+  border-radius: 999px;
+  background: var(--surface-hud);
+  border: 1px solid var(--rule);
+  color: var(--ink-secondary);
+}
+
+.orrery-hud-inspector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.8rem 0.95rem;
+  background: var(--surface-hud);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--rule);
+  z-index: 3;
+}
+
+.inspector-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.inspector-overline {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin-bottom: 0.18rem;
+}
+
+.inspector-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  transition: background-color 240ms ease, box-shadow 240ms ease;
+}
+
+.inspector-code {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.inspector-sep {
+  color: var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.inspector-title {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inspector-meta {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-inspect-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.38rem 0.68rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.hud-inspect-link:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }
 
 /* --------------------------------------------------------------------------
@@ -576,19 +907,41 @@ img {
 }
 
 .app-card {
-  background: var(--bg-elevated);
+  position: relative;
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--rule);
   border-radius: var(--radius-md);
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
-  transition: border-color var(--transition), transform var(--transition);
+  overflow: hidden;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
-.app-card:hover {
-  border-color: var(--rule-strong);
+.app-card::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--project-accent, var(--accent)), transparent 80%);
+  opacity: 0.45;
+  transition: opacity var(--transition);
+}
+
+.app-card:hover,
+.app-card.is-orrery-Selected {
+  border-color: color-mix(in srgb, var(--project-accent, var(--accent)) 55%, var(--rule-strong));
   transform: translateY(-2px);
+  box-shadow: 0 16px 36px -22px color-mix(in srgb, var(--project-accent, var(--accent)) 45%, transparent);
+}
+
+.app-card:hover::before,
+.app-card.is-orrery-Selected::before {
+  opacity: 1;
 }
 
 .app-card-top {
@@ -834,13 +1187,17 @@ img {
   grid-template-columns: 44px 52px minmax(0, 1.35fr) minmax(0, 0.9fr) auto;
   gap: 1.1rem;
   align-items: center;
-  padding: 1.25rem 0.65rem;
+  padding: 1.25rem 0.75rem;
   border-bottom: 1px solid var(--rule);
-  transition: background-color var(--transition);
+  transition: background-color var(--transition), box-shadow var(--transition);
 }
 
-.catalog-row:hover {
-  background: var(--bg-elevated);
+.catalog-row:hover,
+.catalog-row.is-orrery-Selected {
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 3px 0 0 var(--project-accent, var(--accent));
 }
 
 .catalog-row[hidden] {
@@ -1033,7 +1390,9 @@ img {
 }
 
 .profile-column {
-  background: var(--bg-elevated);
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--rule);
   border-radius: var(--radius-md);
   padding: 1.35rem;
@@ -1200,10 +1559,51 @@ img {
 }
 
 .spec-sheet {
-  background: var(--bg-elevated);
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--rule);
   border-radius: var(--radius-md);
   padding: 1.25rem;
+}
+
+.specimen-box {
+  position: relative;
+  height: 196px;
+  margin-bottom: 1.15rem;
+  border-radius: calc(var(--radius-md) - 3px);
+  border: 1px solid var(--rule);
+  background: radial-gradient(
+    circle at 50% 44%,
+    color-mix(in srgb, var(--project-accent, var(--accent)) 16%, transparent),
+    var(--bg) 88%
+  );
+  overflow: hidden;
+}
+
+.specimen-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.specimen-canvas:active {
+  cursor: grabbing;
+}
+
+.specimen-caption {
+  position: absolute;
+  inset-inline: 0.65rem;
+  bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: center;
+  pointer-events: none;
 }
 
 .spec-sheet dl {
@@ -1383,15 +1783,24 @@ img {
   .section-header,
   .detail-header,
   .detail-body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .orrery-stage-card {
+    min-height: 410px;
+    max-width: 100%;
+  }
+
+  .orrery-viewport {
+    min-height: 280px;
   }
 
   .apps-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .profiles-groups {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .catalog-row {
@@ -1415,8 +1824,33 @@ img {
     display: none;
   }
 
+  .wrap {
+    padding-inline: 1rem;
+  }
+
   .hero {
-    padding-block: 3rem 2.5rem;
+    padding-block: 2rem 2rem;
+  }
+
+  .orrery-hud-top {
+    padding: 0.55rem 0.7rem;
+  }
+
+  .orrery-telemetry-id {
+    font-size: 0.62rem;
+  }
+
+  .hud-btn {
+    padding: 0.24rem 0.46rem;
+    font-size: 0.62rem;
+  }
+
+  .dossier-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .orrery-hint-pill {
+    display: none;
   }
 
   .section {

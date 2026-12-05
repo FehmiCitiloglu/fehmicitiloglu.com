@@ -15,7 +15,7 @@ const projectBase = lang === 'tr' ? '/tr/projects' : '/projects';
 const categories = ['all', 'mobile-app', 'game', 'developer-tool', 'open-source', 'web'] as const;
 ---
 
-<section id="projects" class="section" aria-labelledby="catalog-heading">
+<section id="projects" data-chapter="projects" class="section" aria-labelledby="catalog-heading">
   <div class="wrap">
     <div class="section-header">
       <div>
@@ -82,8 +82,10 @@ const categories = ['all', 'mobile-app', 'game', 'developer-tool', 'open-source'
         return (
           <article
             class="catalog-row"
+            data-project-id={id}
             data-category={data.category}
             data-search={searchIndex}
+            style={`--project-accent: ${data.accent};`}
           >
             <span class="catalog-index">{num}</span>
 
@@ -238,6 +240,9 @@ const categories = ['all', 'mobile-app', 'game', 'developer-tool', 'open-source'
 
       if (countEl) countEl.textContent = formatCount(shown);
       if (emptyEl) emptyEl.hidden = shown > 0;
+      window.dispatchEvent(
+        new CustomEvent('orrery:filter', { detail: { category: activeCategory } })
+      );
     }
 
     buttons.forEach(function (btn) {
