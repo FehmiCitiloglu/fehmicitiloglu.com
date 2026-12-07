@@ -31,7 +31,7 @@ icon: "/images/apps/tomevo.png"
 accent: "#2A4B7C"
 schemaType: "MobileApplication"
 operatingSystem: "Android"
-applicationCategory: "ProductivityApplication"
+applicationCategory: "EducationalApplication"
 links:
   googlePlay: "https://play.google.com/store/apps/details?id=com.tomevo.app"
   github: "https://github.com/FehmiCitiloglu/lexpira"

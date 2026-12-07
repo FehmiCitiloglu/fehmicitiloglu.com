@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { STORE_PUBLISHERS } from '../data/site';
 import { UI_COPY, type Locale } from '../data/i18n';
 import Icons from './Icons.astro';
 
@@ -124,11 +125,27 @@ const projectBase = lang === 'tr' ? '/tr/projects' : '/projects';
     </div>
 
     <div class="store-strip">
-      <span class="store-strip-label">{copy.stores.devProfilesLabel}</span>
+      <div class="store-strip-meta">
+        <span class="store-strip-label">{copy.stores.devProfilesLabel}</span>
+        <span class="store-strip-publisher">
+          {copy.stores.googlePlayPublisherLabel}:{' '}
+          <a
+            href={STORE_PUBLISHERS.googlePlay.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {STORE_PUBLISHERS.googlePlay.name}
+          </a>
+          <span aria-hidden="true"> · </span>
+          <a href={`mailto:${STORE_PUBLISHERS.googlePlay.email}`}>
+            {STORE_PUBLISHERS.googlePlay.email}
+          </a>
+        </span>
+      </div>
       <div class="store-strip-links">
         <a
           class="btn-store"
-          href="https://apps.apple.com/us/developer/fehmi-citilolu/id1752098760"
+          href={STORE_PUBLISHERS.appStore.url}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -138,7 +155,7 @@ const projectBase = lang === 'tr' ? '/tr/projects' : '/projects';
         </a>
         <a
           class="btn-store"
-          href="https://play.google.com/store/apps/developer?id=Fehmi+%C3%87itilo%C4%9Flu"
+          href={STORE_PUBLISHERS.googlePlay.url}
           target="_blank"
           rel="noopener noreferrer"
         >

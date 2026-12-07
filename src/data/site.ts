@@ -1,3 +1,16 @@
+export const STORE_PUBLISHERS = {
+  appStore: {
+    name: 'Fehmi Citilolu',
+    url: 'https://apps.apple.com/us/developer/fehmi-citilolu/id1752098760',
+  },
+  googlePlay: {
+    name: 'Fehmi Citiloglu',
+    email: 'cccfehmi.fc2@gmail.com',
+    supportEmail: 'fehmi@kaizokuoni.com',
+    url: 'https://play.google.com/store/apps/developer?id=Fehmi+Citiloglu',
+  },
+} as const;
+
 export const SITE = {
   domain: 'fehmicitiloglu.com',
   url: 'https://fehmicitiloglu.com',
@@ -5,7 +18,8 @@ export const SITE = {
   asciiName: 'Fehmi Citiloglu',
   handle: 'FehmiCitiloglu',
   email: 'fehmicitiloglu@gmail.com',
-  supportEmail: 'fehmi@kaizokuoni.com',
+  supportEmail: STORE_PUBLISHERS.googlePlay.supportEmail,
+  googlePlayEmail: STORE_PUBLISHERS.googlePlay.email,
   location: {
     en: 'Turkey',
     tr: 'Türkiye',
@@ -63,8 +77,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     id: 'app-store',
     label: 'App Store',
-    handle: 'Fehmi Citilolu',
-    href: 'https://apps.apple.com/us/developer/fehmi-citilolu/id1752098760',
+    handle: STORE_PUBLISHERS.appStore.name,
+    href: STORE_PUBLISHERS.appStore.url,
     category: 'store',
     description: {
       en: 'Published iOS & iPadOS titles on the Apple App Store.',
@@ -74,12 +88,12 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     id: 'google-play',
     label: 'Google Play',
-    handle: 'Fehmi Çitiloğlu',
-    href: 'https://play.google.com/store/apps/developer?id=Fehmi+%C3%87itilo%C4%9Flu',
+    handle: STORE_PUBLISHERS.googlePlay.name,
+    href: STORE_PUBLISHERS.googlePlay.url,
     category: 'store',
     description: {
-      en: 'Offline-first Android apps and ad-free puzzle games on Google Play.',
-      tr: 'Google Play üzerinde yayınlanan çevrimdışı Android uygulamaları ve reklamsız bulmaca oyunları.',
+      en: `Offline-first Android apps and ad-free puzzle games published under ${STORE_PUBLISHERS.googlePlay.name} (${STORE_PUBLISHERS.googlePlay.email}).`,
+      tr: `${STORE_PUBLISHERS.googlePlay.name} (${STORE_PUBLISHERS.googlePlay.email}) yayıncı hesabı altında yayınlanan çevrimdışı Android uygulamaları ve reklamsız bulmaca oyunları.`,
     },
   },
   {
@@ -177,9 +191,8 @@ export const SAME_AS_URLS = [
   'https://github.com/FehmiCitiloglu',
   'https://www.linkedin.com/in/fehmicitiloglu/',
   'https://medium.com/@fehmicitiloglu',
-  'https://apps.apple.com/us/developer/fehmi-citilolu/id1752098760',
-  'https://play.google.com/store/apps/developer?id=Fehmi+%C3%87itilo%C4%9Flu',
-  'https://play.google.com/store/apps/developer?id=Fehmi+Citiloglu',
+  STORE_PUBLISHERS.appStore.url,
+  STORE_PUBLISHERS.googlePlay.url,
   'https://marketplace.visualstudio.com/items?itemName=FehmiCitiloglu.evren-provider',
   'https://kaizokuoni.com/',
   'https://resume.kaizokuoni.com/',

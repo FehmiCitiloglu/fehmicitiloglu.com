@@ -34,4 +34,5 @@ operatingSystem: "Android"
 applicationCategory: "UtilitiesApplication"
 links:
   googlePlay: "https://play.google.com/store/apps/details?id=com.fehmicitiloglu.dailyalarm"
+  privacy: "https://fehmicitiloglu.github.io/daily-alarm-privacy-policy/"
 ---

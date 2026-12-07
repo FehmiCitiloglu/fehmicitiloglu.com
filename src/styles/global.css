@@ -1075,10 +1075,36 @@ html.orrery-ready .orrery-fallback-svg {
   gap: 0.85rem;
 }
 
+.store-strip-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
 .store-strip-label {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   color: var(--ink-secondary);
+}
+
+.store-strip-publisher {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  word-break: break-word;
+}
+
+.store-strip-publisher a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 2px;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+.store-strip-publisher a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .store-strip-links {
@@ -1638,6 +1664,21 @@ html.orrery-ready .orrery-fallback-svg {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
+}
+
+.spec-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+  word-break: break-all;
+  transition: color var(--transition);
+}
+
+.spec-link:hover {
+  color: var(--accent);
 }
 
 .detail-body {

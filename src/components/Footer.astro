@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../data/site';
+import { SITE, STORE_PUBLISHERS } from '../data/site';
 import { UI_COPY, type Locale } from '../data/i18n';
 
 interface Props {
@@ -23,8 +23,8 @@ const year = new Date().getFullYear();
         <a href="https://github.com/FehmiCitiloglu" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/fehmicitiloglu/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://medium.com/@fehmicitiloglu" target="_blank" rel="noopener noreferrer">Medium</a>
-        <a href="https://apps.apple.com/us/developer/fehmi-citilolu/id1752098760" target="_blank" rel="noopener noreferrer">App Store</a>
-        <a href="https://play.google.com/store/apps/developer?id=Fehmi+%C3%87itilo%C4%9Flu" target="_blank" rel="noopener noreferrer">Google Play</a>
+        <a href={STORE_PUBLISHERS.appStore.url} target="_blank" rel="noopener noreferrer">App Store</a>
+        <a href={STORE_PUBLISHERS.googlePlay.url} target="_blank" rel="noopener noreferrer">Google Play</a>
         <a href="/sitemap-index.xml">{copy.footer.sitemap}</a>
       </div>
       <span>© {year} {SITE.name} · {SITE.domain}</span>

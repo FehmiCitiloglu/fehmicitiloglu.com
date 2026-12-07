@@ -34,5 +34,5 @@ operatingSystem: "Android"
 applicationCategory: "GameApplication"
 links:
   googlePlay: "https://play.google.com/store/apps/details?id=com.ripplegrove.livingrings"
-  privacy: "https://github.com/FehmiCitiloglu/ripple-grove-privacy"
+  privacy: "https://fehmicitiloglu.github.io/ripple-grove-privacy/"
 ---

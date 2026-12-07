@@ -35,4 +35,5 @@ applicationCategory: "GameApplication"
 links:
   appStore: "https://apps.apple.com/us/app/tiny-planet-engineer/id6819001265"
   googlePlay: "https://play.google.com/store/apps/details?id=com.tinyplanetengineer.game"
+  privacy: "https://tiny-planet-engineer.mirhrr.chatgpt.site/#privacy"
 ---

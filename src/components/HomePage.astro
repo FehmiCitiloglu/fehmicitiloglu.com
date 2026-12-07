@@ -9,7 +9,7 @@ import WritingSection from './WritingSection.astro';
 import ProfilesSection from './ProfilesSection.astro';
 import Footer from './Footer.astro';
 import Icons from './Icons.astro';
-import { SITE, SAME_AS_URLS } from '../data/site';
+import { SITE, SAME_AS_URLS, STORE_PUBLISHERS } from '../data/site';
 import { UI_COPY, type Locale } from '../data/i18n';
 
 interface Props {
@@ -202,7 +202,7 @@ const jsonLd = {
             </a>
             <a
               class="channel-inline"
-              href="https://apps.apple.com/us/developer/fehmi-citilolu/id1752098760"
+              href={STORE_PUBLISHERS.appStore.url}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -211,7 +211,7 @@ const jsonLd = {
             </a>
             <a
               class="channel-inline"
-              href="https://play.google.com/store/apps/developer?id=Fehmi+%C3%87itilo%C4%9Flu"
+              href={STORE_PUBLISHERS.googlePlay.url}
               target="_blank"
               rel="noopener noreferrer"
             >

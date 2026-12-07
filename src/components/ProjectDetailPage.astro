@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Icons from './Icons.astro';
-import { SITE } from '../data/site';
+import { SITE, STORE_PUBLISHERS } from '../data/site';
 import { UI_COPY, type Locale } from '../data/i18n';
 
 interface Props {
@@ -60,6 +60,14 @@ if (data.applicationCategory) {
 }
 if (data.links.github) {
   softwareNode.codeRepository = data.links.github;
+}
+if (data.links.googlePlay) {
+  softwareNode.publisher = {
+    '@type': 'Person',
+    name: STORE_PUBLISHERS.googlePlay.name,
+    email: `mailto:${STORE_PUBLISHERS.googlePlay.email}`,
+    url: STORE_PUBLISHERS.googlePlay.url,
+  };
 }
 if (data.links.appStore || data.links.googlePlay) {
   softwareNode.offers = {
@@ -248,6 +256,40 @@ const jsonLd = {
               <dt>{copy.detail.statusLabel}</dt>
               <dd>{copy.catalog.status[data.status]}</dd>
             </div>
+            {data.links.googlePlay && (
+              <>
+                <div class="spec-row">
+                  <dt>{copy.detail.publisherLabel}</dt>
+                  <dd>
+                    <a
+                      class="spec-link"
+                      href={STORE_PUBLISHERS.googlePlay.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>{STORE_PUBLISHERS.googlePlay.name}</span>
+                      <Icons name="arrow-up-right" size={12} />
+                    </a>
+                  </dd>
+                </div>
+                <div class="spec-row">
+                  <dt>{copy.detail.developerEmailLabel}</dt>
+                  <dd>
+                    <a class="spec-link" href={`mailto:${STORE_PUBLISHERS.googlePlay.email}`}>
+                      {STORE_PUBLISHERS.googlePlay.email}
+                    </a>
+                  </dd>
+                </div>
+                <div class="spec-row">
+                  <dt>{copy.detail.supportEmailLabel}</dt>
+                  <dd>
+                    <a class="spec-link" href={`mailto:${STORE_PUBLISHERS.googlePlay.supportEmail}`}>
+                      {STORE_PUBLISHERS.googlePlay.supportEmail}
+                    </a>
+                  </dd>
+                </div>
+              </>
+            )}
           </dl>
         </aside>
       </header>
