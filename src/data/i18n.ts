@@ -11,6 +11,7 @@ export const UI_COPY = {
       apps: 'Apps',
       projects: 'Catalog',
       writing: 'Writing',
+      recognition: 'Honors',
       profiles: 'Profiles',
       themeLight: 'Paper',
       themeDark: 'Slate',
@@ -50,7 +51,8 @@ export const UI_COPY = {
         apps: 'CH.01 // TACTILE STOREFRONT RING',
         projects: 'CH.02 // ASTROLABE ARCHIVE',
         writing: 'CH.03 // MERIDIAN DISPATCHES',
-        profiles: 'CH.04 // HORIZON CHANNELS',
+        recognition: 'CH.04 // HONOR RECORD',
+        profiles: 'CH.05 // HORIZON CHANNELS',
       },
     },
     stores: {
@@ -101,8 +103,24 @@ export const UI_COPY = {
         'Long-form engineering essays on Rust ownership, drop check, typestate design, LangGraph agents, and practical local AI workflows.',
       allArticles: 'All articles on Medium',
     },
-    profiles: {
+    recognition: {
       index: '04',
+      eyebrow: 'Recognition · TSKGV',
+      title: 'Silver Medal & Certificate.',
+      lead:
+        'Official donor recognition and record published by the Turkish Armed Forces Foundation (TSKGV).',
+      labelOrganization: 'Institution',
+      labelAward: 'Award',
+      labelDate: 'Date',
+      labelCategory: 'Category',
+      labelPresentedBy: 'Presented by',
+      labelLocation: 'Location',
+      sourceCta: 'Read official TSKGV record',
+      expandPhoto: 'View full photo',
+      closePhoto: 'Close photo',
+    },
+    profiles: {
+      index: '05',
       eyebrow: 'Channels & Contact',
       title: 'Where to find my code, apps, and writing.',
       lead:
@@ -149,6 +167,7 @@ export const UI_COPY = {
       apps: 'Uygulamalar',
       projects: 'Projeler',
       writing: 'Yazılar',
+      recognition: 'Ödüller',
       profiles: 'Hesaplar',
       themeLight: 'Kâğıt',
       themeDark: 'Koyu',
@@ -188,7 +207,8 @@ export const UI_COPY = {
         apps: 'BL.01 // DOKUNSAL MAĞAZA HALKASI',
         projects: 'BL.02 // USTURLAP ARŞİVİ',
         writing: 'BL.03 // MERİDYEN YAZILARI',
-        profiles: 'BL.04 // UFUK KANALLARI',
+        recognition: 'BL.04 // ONUR KAYDI',
+        profiles: 'BL.05 // UFUK KANALLARI',
       },
     },
     stores: {
@@ -239,8 +259,24 @@ export const UI_COPY = {
         'Rust sahiplik modeli, drop check, typestate tasarımı, LangGraph ajan mimarileri ve yerel yapay zekâ iş akışları üzerine derinlemesine yazılar.',
       allArticles: 'Medium üzerindeki tüm yazılar',
     },
-    profiles: {
+    recognition: {
       index: '04',
+      eyebrow: 'Ödül ve Takdir · TSKGV',
+      title: 'Gümüş Madalya ve Beratı.',
+      lead:
+        'Türk Silahlı Kuvvetlerini Güçlendirme Vakfı (TSKGV) tarafından yayımlanan resmi bağışçı ödülü ve kayıt bilgisi.',
+      labelOrganization: 'Kurum',
+      labelAward: 'Ödül',
+      labelDate: 'Tarih',
+      labelCategory: 'Kategori',
+      labelPresentedBy: 'Takdim Eden',
+      labelLocation: 'Konum',
+      sourceCta: 'TSKGV resmi duyurusunu aç',
+      expandPhoto: 'Fotoğrafı büyüt',
+      closePhoto: 'Fotoğrafı kapat',
+    },
+    profiles: {
+      index: '05',
       eyebrow: 'Kanallar ve İletişim',
       title: 'Kodlarım, uygulamalarım ve yazılarım.',
       lead:

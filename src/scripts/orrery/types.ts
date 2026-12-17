@@ -20,7 +20,7 @@ export interface OrreryProjectNode {
   order: number;
 }
 
-export type ScrollChapter = 'hero' | 'apps' | 'projects' | 'writing' | 'profiles';
+export type ScrollChapter = 'hero' | 'apps' | 'projects' | 'writing' | 'recognition' | 'profiles';
 
 export interface OrrerySelectDetail {
   project: OrreryProjectNode | null;

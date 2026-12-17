@@ -197,3 +197,115 @@ export const SAME_AS_URLS = [
   'https://kaizokuoni.com/',
   'https://resume.kaizokuoni.com/',
 ];
+
+export interface RecognitionItem {
+  id: string;
+  organizationShort: string;
+  organization: {
+    en: string;
+    tr: string;
+  };
+  award: {
+    en: string;
+    tr: string;
+  };
+  badge: {
+    en: string;
+    tr: string;
+  };
+  title: {
+    en: string;
+    tr: string;
+  };
+  statement: {
+    en: string;
+    tr: string;
+  };
+  dateISO: string;
+  dateLabel: {
+    en: string;
+    tr: string;
+  };
+  category: {
+    en: string;
+    tr: string;
+  };
+  presentedBy: {
+    en: string;
+    tr: string;
+  };
+  location: {
+    en: string;
+    tr: string;
+  };
+  image: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageAlt: {
+    en: string;
+    tr: string;
+  };
+  imageCaption: {
+    en: string;
+    tr: string;
+  };
+  sourceUrl: string;
+  schemaAward: string;
+}
+
+export const RECOGNITIONS: RecognitionItem[] = [
+  {
+    id: 'tskgv-silver-medal-2025',
+    organizationShort: 'TSKGV',
+    organization: {
+      en: 'Turkish Armed Forces Foundation (TSKGV)',
+      tr: 'Türk Silahlı Kuvvetlerini Güçlendirme Vakfı (TSKGV)',
+    },
+    award: {
+      en: 'Silver Medal & Certificate',
+      tr: 'Gümüş Madalya ve Beratı',
+    },
+    badge: {
+      en: 'Silver Medal',
+      tr: 'Gümüş Madalya',
+    },
+    title: {
+      en: 'Ankara Donor Fehmi Çitiloğlu',
+      tr: 'Ankara Bağışçımız Fehmi Çitiloğlu',
+    },
+    statement: {
+      en: 'Our Ankara donor Fehmi Çitiloğlu was presented with his Silver Medal on September 5, 2025 by the TSKGV Ankara Regional Representative.',
+      tr: "Ankara Bağışçımız Fehmi Çitiloğlu'na Gümüş Madalyası 05 Eylül 2025 tarihinde Ankara Bölge Temsilcisi tarafından takdim edilmiştir.",
+    },
+    dateISO: '2025-09-05',
+    dateLabel: {
+      en: 'September 5, 2025',
+      tr: '05 Eylül 2025',
+    },
+    category: {
+      en: 'Ankara Donor Visits',
+      tr: 'Ankara Bağışçı Ziyaretleri',
+    },
+    presentedBy: {
+      en: 'Ankara Regional Representative',
+      tr: 'Ankara Bölge Temsilcisi',
+    },
+    location: {
+      en: 'Ankara, Turkey',
+      tr: 'Ankara, Türkiye',
+    },
+    image: '/images/recognition/tskgv-silver-medal.jpg',
+    imageWidth: 1600,
+    imageHeight: 900,
+    imageAlt: {
+      en: 'Fehmi Çitiloğlu receiving the Turkish Armed Forces Foundation (TSKGV) Silver Medal and Certificate from the Ankara Regional Representative on September 5, 2025',
+      tr: "Fehmi Çitiloğlu'na 05 Eylül 2025 tarihinde TSKGV Ankara Bölge Temsilcisi tarafından Gümüş Madalya ve Beratı'nın takdim edilmesi",
+    },
+    imageCaption: {
+      en: 'September 5, 2025 — Presentation of the Silver Medal and Certificate by the TSKGV Ankara Regional Representative.',
+      tr: "05 Eylül 2025 — TSKGV Ankara Bölge Temsilcisi tarafından Gümüş Madalya ve Beratı'nın takdimi.",
+    },
+    sourceUrl: 'https://tskgv.org.tr/ankara-bagiscimiz-fehmi-citiloglu',
+    schemaAward: 'Turkish Armed Forces Foundation (TSKGV) Silver Medal (2025)',
+  },
+];

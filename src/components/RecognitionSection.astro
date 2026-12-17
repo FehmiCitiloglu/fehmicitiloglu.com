@@ -1,0 +1,185 @@
+---
+import { RECOGNITIONS } from '../data/site';
+import { UI_COPY, type Locale } from '../data/i18n';
+import Icons from './Icons.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = UI_COPY[lang];
+---
+
+<section
+  id="recognition"
+  data-chapter="recognition"
+  class="section"
+  aria-labelledby="recognition-heading"
+>
+  <div class="wrap">
+    <div class="section-header">
+      <div>
+        <div class="section-meta">
+          <span class="section-num">{copy.recognition.index}</span>
+          <span>/</span>
+          <span>{copy.recognition.eyebrow}</span>
+        </div>
+        <h2 id="recognition-heading" class="section-title">{copy.recognition.title}</h2>
+      </div>
+      <p class="section-lead">{copy.recognition.lead}</p>
+    </div>
+
+    <div class="recognition-list">
+      {RECOGNITIONS.map((item) => (
+        <article class="recognition-card" aria-labelledby={`recognition-title-${item.id}`}>
+          <figure class="recognition-figure">
+            <button
+              type="button"
+              class="recognition-photo-trigger"
+              data-lightbox-src={item.image}
+              data-lightbox-alt={item.imageAlt[lang]}
+              data-lightbox-caption={item.imageCaption[lang]}
+              aria-label={`${copy.recognition.expandPhoto}: ${item.title[lang]}`}
+            >
+              <img
+                class="recognition-photo"
+                src={item.image}
+                alt={item.imageAlt[lang]}
+                width={item.imageWidth}
+                height={item.imageHeight}
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="recognition-photo-hint" aria-hidden="true">
+                {copy.recognition.expandPhoto}
+                <Icons name="arrow-up-right" size={12} />
+              </span>
+            </button>
+            <figcaption class="recognition-caption">
+              <span>{item.imageCaption[lang]}</span>
+              <span class="recognition-caption-source">{item.organizationShort}</span>
+            </figcaption>
+          </figure>
+
+          <div class="recognition-body">
+            <div class="recognition-badges">
+              <span class="recognition-badge">
+                <Icons name="award" size={13} />
+                <span>{item.badge[lang]}</span>
+              </span>
+              <time class="recognition-date-pill" datetime={item.dateISO}>
+                {item.dateLabel[lang]}
+              </time>
+            </div>
+
+            <p class="recognition-org">{item.organization[lang]}</p>
+            <h3 id={`recognition-title-${item.id}`} class="recognition-title">
+              {item.title[lang]}
+            </h3>
+
+            <blockquote class="recognition-statement" cite={item.sourceUrl}>
+              <p>{item.statement[lang]}</p>
+              <footer class="recognition-cite">— {item.organizationShort}</footer>
+            </blockquote>
+
+            <dl class="recognition-meta">
+              <div>
+                <dt>{copy.recognition.labelAward}</dt>
+                <dd>{item.award[lang]}</dd>
+              </div>
+              <div>
+                <dt>{copy.recognition.labelDate}</dt>
+                <dd>
+                  <time datetime={item.dateISO}>{item.dateLabel[lang]}</time>
+                </dd>
+              </div>
+              <div>
+                <dt>{copy.recognition.labelPresentedBy}</dt>
+                <dd>{item.presentedBy[lang]}</dd>
+              </div>
+              <div>
+                <dt>{copy.recognition.labelCategory}</dt>
+                <dd>{item.category[lang]}</dd>
+              </div>
+              <div>
+                <dt>{copy.recognition.labelLocation}</dt>
+                <dd>{item.location[lang]}</dd>
+              </div>
+              <div>
+                <dt>{copy.recognition.labelOrganization}</dt>
+                <dd>{item.organizationShort}</dd>
+              </div>
+            </dl>
+
+            <div class="recognition-actions">
+              <a
+                class="btn btn-secondary"
+                href={item.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icons name="globe" size={15} />
+                <span>{copy.recognition.sourceCta}</span>
+                <Icons name="arrow-up-right" size={14} />
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <dialog id="recognition-lightbox" class="recognition-lightbox" aria-label={copy.recognition.expandPhoto}>
+    <div class="recognition-lightbox-frame">
+      <button
+        type="button"
+        class="recognition-lightbox-close"
+        data-lightbox-close
+        aria-label={copy.recognition.closePhoto}
+      >
+        <Icons name="x" size={18} />
+      </button>
+      <img id="recognition-lightbox-img" alt="" />
+      <p id="recognition-lightbox-caption" class="recognition-lightbox-caption"></p>
+    </div>
+  </dialog>
+</section>
+
+<script is:inline>
+  (function () {
+    var dialog = document.getElementById('recognition-lightbox');
+    if (!(dialog instanceof HTMLDialogElement)) return;
+    var img = document.getElementById('recognition-lightbox-img');
+    var caption = document.getElementById('recognition-lightbox-caption');
+    var closeBtn = dialog.querySelector('[data-lightbox-close]');
+    var lastTrigger = null;
+
+    document.querySelectorAll('[data-lightbox-src]').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        var src = trigger.getAttribute('data-lightbox-src');
+        if (!src || !(img instanceof HTMLImageElement)) return;
+        lastTrigger = trigger;
+        img.src = src;
+        img.alt = trigger.getAttribute('data-lightbox-alt') || '';
+        if (caption) {
+          caption.textContent = trigger.getAttribute('data-lightbox-caption') || '';
+        }
+        dialog.showModal();
+      });
+    });
+
+    var closeDialog = function () {
+      if (dialog.open) dialog.close();
+    };
+
+    if (closeBtn) closeBtn.addEventListener('click', closeDialog);
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) closeDialog();
+    });
+    dialog.addEventListener('close', function () {
+      if (img instanceof HTMLImageElement) img.removeAttribute('src');
+      if (lastTrigger instanceof HTMLElement) lastTrigger.focus();
+    });
+  })();
+</script>

@@ -27,7 +27,7 @@ export class ScrollChoreographer {
 
   constructor(heroViewportEl: HTMLElement | null) {
     this.heroViewportEl = heroViewportEl;
-    const ids: ScrollChapter[] = ['hero', 'apps', 'projects', 'writing', 'profiles'];
+    const ids: ScrollChapter[] = ['hero', 'apps', 'projects', 'writing', 'recognition', 'profiles'];
     ids.forEach((id) => {
       const el =
         document.querySelector<HTMLElement>(`[data-chapter="${id}"]`) ||
@@ -127,6 +127,15 @@ export class ScrollChoreographer {
         chapOffsetX = isMobile ? -vw * 0.24 : -vw * 0.32;
         chapOffsetY = vh * 0.06;
         chapOpacity = isMobile ? 0.16 : 0.32;
+        break;
+      case 'recognition':
+        // Restrained archive backdrop tucked behind the right edge so the medal photograph reads cleanly
+        chapDist = isMobile ? 9.4 : 8.1;
+        chapPolar = 0.94;
+        chapAzimuth = 2.68;
+        chapOffsetX = isMobile ? vw * 0.24 : vw * 0.34;
+        chapOffsetY = isMobile ? -vh * 0.16 : -vh * 0.08;
+        chapOpacity = isMobile ? 0.14 : 0.24;
         break;
       case 'profiles':
         // Warm / Bioluminescent Horizon Limb

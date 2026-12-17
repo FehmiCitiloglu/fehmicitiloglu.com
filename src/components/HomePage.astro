@@ -6,10 +6,11 @@ import OrreryStage from './OrreryStage.astro';
 import StoreAppsSection from './StoreAppsSection.astro';
 import ProjectCatalog from './ProjectCatalog.astro';
 import WritingSection from './WritingSection.astro';
+import RecognitionSection from './RecognitionSection.astro';
 import ProfilesSection from './ProfilesSection.astro';
 import Footer from './Footer.astro';
 import Icons from './Icons.astro';
-import { SITE, SAME_AS_URLS, STORE_PUBLISHERS } from '../data/site';
+import { SITE, SAME_AS_URLS, STORE_PUBLISHERS, RECOGNITIONS } from '../data/site';
 import { UI_COPY, type Locale } from '../data/i18n';
 
 interface Props {
@@ -47,6 +48,7 @@ const jsonLd = {
       jobTitle: 'Software Engineer & Product Builder',
       description: copy.hero.intro,
       sameAs: SAME_AS_URLS,
+      award: RECOGNITIONS.map((item) => item.schemaAward),
       knowsAbout: [
         'Rust',
         'TypeScript',
@@ -107,6 +109,7 @@ const jsonLd = {
       data-ch-apps={copy.orrery.chapters.apps}
       data-ch-projects={copy.orrery.chapters.projects}
       data-ch-writing={copy.orrery.chapters.writing}
+      data-ch-recognition={copy.orrery.chapters.recognition}
       data-ch-profiles={copy.orrery.chapters.profiles}
     ></canvas>
   </div>
@@ -230,6 +233,7 @@ const jsonLd = {
     <StoreAppsSection lang={lang} apps={storeApps} />
     <ProjectCatalog lang={lang} projects={allProjects} />
     <WritingSection lang={lang} />
+    <RecognitionSection lang={lang} />
     <ProfilesSection lang={lang} />
   </main>
 

@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "favicons": "node scripts/generate-favicons.mjs",
     "og": "node scripts/generate-og.mjs"
   },
   "dependencies": {

@@ -98,7 +98,8 @@ export class LivingOrreryApp {
       apps: canvas.dataset.chApps || 'CH.01 // TACTILE RING',
       projects: canvas.dataset.chProjects || 'CH.02 // ASTROLABE ARCHIVE',
       writing: canvas.dataset.chWriting || 'CH.03 // MERIDIAN DISPATCHES',
-      profiles: canvas.dataset.chProfiles || 'CH.04 // HORIZON CHANNELS',
+      recognition: canvas.dataset.chRecognition || 'CH.04 // HONOR RECORD',
+      profiles: canvas.dataset.chProfiles || 'CH.05 // HORIZON CHANNELS',
     };
 
     const isMobile = window.innerWidth < 820;
